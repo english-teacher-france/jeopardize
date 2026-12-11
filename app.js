@@ -1,0 +1,376 @@
+const I18N = {
+  en: {
+    subtitle: "English Class Edition",
+    newGame: "New Game",
+    hintLabel: "Hint:",
+    answerLabel: "Answer",
+    showHint: "Show Hint",
+    showAnswer: "Show Answer",
+    whoScored: "Who answered correctly?",
+    noOne: "No one / Skip",
+    setupTitle: "Game Setup",
+    teamCountLabel: "Number of teams",
+    startGame: "Start Game",
+    settingsTitle: "Settings",
+    languageLabel: "Language",
+    customCsvLabel: "Load another CSV file (optional)",
+    customCsvHelp: "By default, the app loads questions.csv from GitHub. You can also test a local semicolon-separated (;) CSV file here.",
+    resetBoard: "Reset Current Board",
+    teamDefault: "Team",
+    loadError: "Could not load questions.csv. Please check that the file exists."
+  },
+  fr: {
+    subtitle: "Édition Cours d'Anglais",
+    newGame: "Nouvelle partie",
+    hintLabel: "Indice :",
+    answerLabel: "Réponse",
+    showHint: "Voir l'indice",
+    showAnswer: "Voir la réponse",
+    whoScored: "Qui a trouvé la bonne réponse ?",
+    noOne: "Personne / Passer",
+    setupTitle: "Configuration de la partie",
+    teamCountLabel: "Nombre d'équipes",
+    startGame: "Lancer la partie",
+    settingsTitle: "Paramètres",
+    languageLabel: "Langue",
+    customCsvLabel: "Charger un autre fichier CSV (optionnel)",
+    customCsvHelp: "Par défaut, l'application charge questions.csv depuis GitHub. Vous pouvez aussi tester un fichier CSV local (séparateur point-virgule ;) ici.",
+    resetBoard: "Réinitialiser le plateau",
+    teamDefault: "Équipe",
+    loadError: "Impossible de charger questions.csv. Vérifiez que le fichier existe."
+  }
+};
+
+let state = {
+  lang: localStorage.getItem("jeopardize_lang") || "en",
+  teams: [
+    { name: "Team 1", score: 0 },
+    { name: "Team 2", score: 0 },
+    { name: "Team 3", score: 0 }
+  ],
+  questions: [],
+  usedIds: [],
+  currentQuestion: null
+};
+
+// Elements
+const scoreboardEl = document.getElementById("scoreboard");
+const boardEl = document.getElementById("game-board");
+const questionModal = document.getElementById("question-modal");
+const setupModal = document.getElementById("setup-modal");
+const settingsModal = document.getElementById("settings-modal");
+
+// Init
+document.addEventListener("DOMContentLoaded", async () => {
+  loadSavedState();
+  applyLanguage(state.lang);
+  document.getElementById("lang-select").value = state.lang;
+  setupEventListeners();
+  await loadDefaultCSV();
+  renderScoreboard();
+  renderBoard();
+});
+
+function loadSavedState() {
+  const saved = localStorage.getItem("jeopardize_state");
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed.teams) state.teams = parsed.teams;
+      if (parsed.usedIds) state.usedIds = parsed.usedIds;
+    } catch (_) {}
+  }
+}
+
+function saveState() {
+  localStorage.setItem("jeopardize_state", JSON.stringify({
+    teams: state.teams,
+    usedIds: state.usedIds
+  }));
+}
+
+function applyLanguage(lang) {
+  state.lang = lang;
+  localStorage.setItem("jeopardize_lang", lang);
+  document.documentElement.lang = lang;
+  const dict = I18N[lang] || I18N.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
+async function loadDefaultCSV() {
+  try {
+    const res = await fetch("questions.csv?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    state.questions = parseSemicolonCSV(text);
+  } catch (err) {
+    alert(I18N[state.lang].loadError);
+  }
+}
+
+function parseSemicolonCSV(csvText) {
+  const cleanText = csvText.replace(/^\uFEFF/, "").trim();
+  const lines = cleanText.split(/\r?\n/);
+  if (lines.length < 2) return [];
+
+  const splitLine = (line) => {
+    const result = [];
+    let current = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const char = line[i];
+      if (char === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ";" && !inQuotes) {
+        result.push(current.trim());
+        current = "";
+      } else {
+        current += char;
+      }
+    }
+    result.push(current.trim());
+    return result;
+  };
+
+  const questions = [];
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    const cols = splitLine(lines[i]);
+    if (cols.length >= 4) {
+      questions.push({
+        id: `q_${i}`,
+        category: cols[0],
+        points: parseInt(cols[1], 10) || 100,
+        question: cols[2],
+        answer: cols[3],
+        hint: cols[4] || ""
+      });
+    }
+  }
+  return questions;
+}
+
+function renderScoreboard() {
+  scoreboardEl.innerHTML = "";
+  state.teams.forEach((team, idx) => {
+    const card = document.createElement("div");
+    card.className = "team-card";
+    card.innerHTML = `
+      <div class="team-name" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</div>
+      <div class="team-score">${team.score}</div>
+      <div class="team-controls">
+        <button class="score-adj" data-idx="${idx}" data-delta="-100">-100</button>
+        <button class="score-adj" data-idx="${idx}" data-delta="100">+100</button>
+      </div>
+    `;
+    scoreboardEl.appendChild(card);
+  });
+
+  scoreboardEl.querySelectorAll(".score-adj").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.dataset.idx, 10);
+      const delta = parseInt(btn.dataset.delta, 10);
+      state.teams[idx].score += delta;
+      saveState();
+      renderScoreboard();
+    });
+  });
+}
+
+function renderBoard() {
+  boardEl.innerHTML = "";
+  if (!state.questions.length) return;
+
+  const categories = [...new Set(state.questions.map(q => q.category))];
+  const pointsList = [...new Set(state.questions.map(q => q.points))].sort((a, b) => a - b);
+
+  boardEl.style.gridTemplateColumns = `repeat(${categories.length}, minmax(105px, 1fr))`;
+
+  categories.forEach(cat => {
+    const header = document.createElement("div");
+    header.className = "category-header";
+    header.textContent = cat;
+    boardEl.appendChild(header);
+  });
+
+  pointsList.forEach(pts => {
+    categories.forEach(cat => {
+      const q = state.questions.find(item => item.category === cat && item.points === pts);
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      if (!q) {
+        tile.classList.add("used");
+        tile.disabled = true;
+      } else {
+        tile.textContent = q.points;
+        if (state.usedIds.includes(q.id)) {
+          tile.classList.add("used");
+          tile.disabled = true;
+        } else {
+          tile.addEventListener("click", () => openQuestion(q));
+        }
+      }
+      boardEl.appendChild(tile);
+    });
+  });
+}
+
+function openQuestion(q) {
+  state.currentQuestion = q;
+  document.getElementById("q-category").textContent = q.category;
+  document.getElementById("q-points").textContent = `${q.points} pts`;
+  document.getElementById("q-text").textContent = q.question;
+  document.getElementById("q-hint").textContent = q.hint;
+  document.getElementById("q-answer").textContent = q.answer;
+
+  document.getElementById("q-hint-box").classList.add("hidden");
+  document.getElementById("q-answer-box").classList.add("hidden");
+  document.getElementById("award-section").classList.add("hidden");
+
+  const showHintBtn = document.getElementById("btn-show-hint");
+  showHintBtn.classList.toggle("hidden", !q.hint);
+
+  const awardButtons = document.getElementById("award-buttons");
+  awardButtons.innerHTML = "";
+  state.teams.forEach((team, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = `${team.name} (+${q.points})`;
+    btn.addEventListener("click", () => {
+      state.teams[idx].score += q.points;
+      markQuestionUsed(q.id);
+      closeQuestionModal();
+    });
+    awardButtons.appendChild(btn);
+  });
+
+  questionModal.classList.remove("hidden");
+}
+
+function markQuestionUsed(id) {
+  if (!state.usedIds.includes(id)) {
+    state.usedIds.push(id);
+  }
+  saveState();
+  renderScoreboard();
+  renderBoard();
+}
+
+function closeQuestionModal() {
+  questionModal.classList.add("hidden");
+  state.currentQuestion = null;
+}
+
+function setupEventListeners() {
+  document.getElementById("btn-close-q").addEventListener("click", closeQuestionModal);
+
+  document.getElementById("btn-show-hint").addEventListener("click", () => {
+    document.getElementById("q-hint-box").classList.remove("hidden");
+  });
+
+  document.getElementById("btn-show-answer").addEventListener("click", () => {
+    document.getElementById("q-answer-box").classList.remove("hidden");
+    document.getElementById("award-section").classList.remove("hidden");
+  });
+
+  document.getElementById("btn-no-one").addEventListener("click", () => {
+    if (state.currentQuestion) {
+      markQuestionUsed(state.currentQuestion.id);
+    }
+    closeQuestionModal();
+  });
+
+  // New Game / Setup
+  const teamCountSelect = document.getElementById("team-count");
+  document.getElementById("btn-new-game").addEventListener("click", () => {
+    teamCountSelect.value = state.teams.length;
+    renderTeamNameInputs(state.teams.length);
+    setupModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-close-setup").addEventListener("click", () => {
+    setupModal.classList.add("hidden");
+  });
+
+  teamCountSelect.addEventListener("change", (e) => {
+    renderTeamNameInputs(parseInt(e.target.value, 10));
+  });
+
+  document.getElementById("btn-start-game").addEventListener("click", () => {
+    const inputs = document.querySelectorAll(".team-name-input");
+    state.teams = Array.from(inputs).map((inp, i) => ({
+      name: inp.value.trim() || `${I18N[state.lang].teamDefault} ${i + 1}`,
+      score: 0
+    }));
+    state.usedIds = [];
+    saveState();
+    renderScoreboard();
+    renderBoard();
+    setupModal.classList.add("hidden");
+  });
+
+  // Settings
+  document.getElementById("btn-settings").addEventListener("click", () => {
+    settingsModal.classList.remove("hidden");
+  });
+
+  document.getElementById("btn-close-settings").addEventListener("click", () => {
+    settingsModal.classList.add("hidden");
+  });
+
+  document.getElementById("lang-select").addEventListener("change", (e) => {
+    applyLanguage(e.target.value);
+  });
+
+  document.getElementById("btn-reset-board").addEventListener("click", () => {
+    state.usedIds = [];
+    state.teams.forEach(t => t.score = 0);
+    saveState();
+    renderScoreboard();
+    renderBoard();
+    settingsModal.classList.add("hidden");
+  });
+
+  document.getElementById("csv-upload").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const parsed = parseSemicolonCSV(ev.target.result);
+      if (parsed.length > 0) {
+        state.questions = parsed;
+        state.usedIds = [];
+        saveState();
+        renderBoard();
+        settingsModal.classList.add("hidden");
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+}
+
+function renderTeamNameInputs(count) {
+  const container = document.getElementById("team-names-inputs");
+  container.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "input team-name-input";
+    input.value = state.teams[i]?.name || `${I18N[state.lang].teamDefault} ${i + 1}`;
+    container.appendChild(input);
+  }
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
