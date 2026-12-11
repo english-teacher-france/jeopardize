@@ -65,6 +65,7 @@ let state = {
     { name: "Team 3", score: 0 }
   ],
   questions: [],
+  boardIds: [],
   usedIds: [],
   currentQuestion: null
 };
@@ -84,6 +85,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("lang-select").value = state.lang;
   setupEventListeners();
   await loadDefaultCSV();
+  if (!state.boardIds.length) {
+    pickRandomBoard();
+  }
   renderScoreboard();
   renderBoard();
 
@@ -98,6 +102,7 @@ function loadSavedState() {
     try {
       const parsed = JSON.parse(saved);
       if (parsed.teams) state.teams = parsed.teams;
+      if (parsed.boardIds) state.boardIds = parsed.boardIds;
       if (parsed.usedIds) state.usedIds = parsed.usedIds;
     } catch (_) {}
   }
@@ -106,19 +111,9 @@ function loadSavedState() {
 function saveState() {
   localStorage.setItem("jeopardize_state", JSON.stringify({
     teams: state.teams,
+    boardIds: state.boardIds,
     usedIds: state.usedIds
   }));
-}
-
-function applyLanguage(lang) {
-  state.lang = lang;
-  localStorage.setItem("jeopardize_lang", lang);
-  document.documentElement.lang = lang;
-  const dict = I18N[lang] || I18N.en;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
 }
 
 async function loadDefaultCSV() {
@@ -130,6 +125,36 @@ async function loadDefaultCSV() {
   } catch (err) {
     alert(I18N[state.lang].loadError);
   }
+}
+
+function pickRandomBoard() {
+  const categories = [...new Set(state.questions.map(q => q.category))];
+  const pointsList = [...new Set(state.questions.map(q => q.points))].sort((a, b) => a - b);
+  const selected = [];
+
+  categories.forEach(cat => {
+    pointsList.forEach(pts => {
+      const pool = state.questions.filter(q => q.category === cat && q.points === pts);
+      if (pool.length > 0) {
+        const randomItem = pool[Math.floor(Math.random() * pool.length)];
+        selected.push(randomItem.id);
+      }
+    });
+  });
+
+  state.boardIds = selected;
+  saveState();
+}
+
+function applyLanguage(lang) {
+  state.lang = lang;
+  localStorage.setItem("jeopardize_lang", lang);
+  document.documentElement.lang = lang;
+  const dict = I18N[lang] || I18N.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
 }
 
 function parseSemicolonCSV(csvText) {
@@ -210,6 +235,7 @@ function renderBoard() {
   boardEl.innerHTML = "";
   if (!state.questions.length) return;
 
+  const boardQuestions = state.questions.filter(q => state.boardIds.includes(q.id));
   const categories = [...new Set(state.questions.map(q => q.category))];
   const pointsList = [...new Set(state.questions.map(q => q.points))].sort((a, b) => a - b);
 
@@ -224,7 +250,7 @@ function renderBoard() {
 
   pointsList.forEach(pts => {
     categories.forEach(cat => {
-      const q = state.questions.find(item => item.category === cat && item.points === pts);
+      const q = boardQuestions.find(item => item.category === cat && item.points === pts);
       const tile = document.createElement("button");
       tile.className = "tile";
       if (!q) {
@@ -343,6 +369,7 @@ function setupEventListeners() {
       score: 0
     }));
     state.usedIds = [];
+    pickRandomBoard();
     saveState();
     renderScoreboard();
     renderBoard();
@@ -365,6 +392,7 @@ function setupEventListeners() {
   document.getElementById("btn-reset-board").addEventListener("click", () => {
     state.usedIds = [];
     state.teams.forEach(t => t.score = 0);
+    pickRandomBoard();
     saveState();
     renderScoreboard();
     renderBoard();
@@ -380,6 +408,7 @@ function setupEventListeners() {
       if (parsed.length > 0) {
         state.questions = parsed;
         state.usedIds = [];
+        pickRandomBoard();
         saveState();
         renderBoard();
         settingsModal.classList.add("hidden");
