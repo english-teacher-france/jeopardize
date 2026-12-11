@@ -1,4 +1,4 @@
-# Jeopardize! — English Class Jeopardy
+# Jeopardize — English Class Jeopardy
 
 Application web mobile-first (hébergeable gratuitement sur **GitHub Pages**) pour jouer à Jeopardy en cours d'anglais avec des lycéens.
 
