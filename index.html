@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1b4a" />
+  <title>Jeopardize! — English Class Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">JEOPARDIZE!</span>
+      <span class="subtitle" data-i18n="subtitle">English Class Edition</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-new-game" class="btn btn-secondary btn-sm" data-i18n="newGame">New Game</button>
+      <button id="btn-settings" class="btn btn-icon" aria-label="Settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Scoreboard -->
+    <section id="scoreboard" class="scoreboard" aria-label="Scoreboard"></section>
+
+    <!-- Game Board -->
+    <section id="board-wrapper" class="board-wrapper">
+      <div id="game-board" class="game-board"></div>
+    </section>
+  </main>
+
+  <!-- Question Modal -->
+  <div id="question-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card question-card">
+      <div class="modal-header">
+        <span id="q-category" class="badge"></span>
+        <span id="q-points" class="badge badge-gold"></span>
+        <button id="btn-close-q" class="btn-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p id="q-text" class="question-text"></p>
+
+        <div id="q-hint-box" class="hint-box hidden">
+          <strong data-i18n="hintLabel">Hint:</strong> <span id="q-hint"></span>
+        </div>
+
+        <div id="q-answer-box" class="answer-box hidden">
+          <div class="answer-label" data-i18n="answerLabel">Answer</div>
+          <p id="q-answer" class="answer-text"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="q-utility-actions">
+          <button id="btn-show-hint" class="btn btn-outline" data-i18n="showHint">Show Hint</button>
+          <button id="btn-show-answer" class="btn btn-gold" data-i18n="showAnswer">Show Answer</button>
+        </div>
+
+        <div id="award-section" class="award-section hidden">
+          <p class="award-title" data-i18n="whoScored">Who answered correctly?</p>
+          <div id="award-buttons" class="award-buttons"></div>
+          <button id="btn-no-one" class="btn btn-secondary btn-block" data-i18n="noOne">No one / Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup / New Game Modal -->
+  <div id="setup-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="setupTitle">Game Setup</h2>
+        <button id="btn-close-setup" class="btn-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="team-count" data-i18n="teamCountLabel">Number of teams</label>
+        <select id="team-count" class="input">
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
+        <div id="team-names-inputs" class="team-names-inputs"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-start-game" class="btn btn-gold btn-block" data-i18n="startGame">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="settingsTitle">Settings</h2>
+        <button id="btn-close-settings" class="btn-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="lang-select" data-i18n="languageLabel">Language</label>
+        <select id="lang-select" class="input">
+          <option value="en">English (Default)</option>
+          <option value="fr">Français</option>
+        </select>
+
+        <div class="setting-divider"></div>
+
+        <label class="field-label" for="csv-upload" data-i18n="customCsvLabel">Load another CSV file (optional)</label>
+        <input type="file" id="csv-upload" accept=".csv,text/csv" class="input" />
+        <p class="help-text" data-i18n="customCsvHelp">
+          By default, the app loads questions.csv from GitHub. You can also test a local semicolon-separated (;) CSV file here.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-reset-board" class="btn btn-danger btn-block" data-i18n="resetBoard">Reset Current Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
