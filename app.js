@@ -25,7 +25,8 @@ const I18N = {
     rule3: "Read the question aloud. Teams can use a hint if needed.",
     rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team!",
     rule5: "The team with the most points when the board is cleared wins.",
-    gotIt: "Got it, let's play!"
+    gotIt: "Got it, let's play!",
+    yourTurn: "🎲 Your turn"
   },
   fr: {
     subtitle: "Édition Cours d'Anglais",
@@ -53,7 +54,8 @@ const I18N = {
     rule3: "Lisez la question à voix haute. Les équipes peuvent utiliser un indice si besoin.",
     rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante !",
     rule5: "L'équipe avec le plus de points à la fin du plateau remporte la partie.",
-    gotIt: "C'est compris, on joue !"
+    gotIt: "C'est compris, on joue !",
+    yourTurn: "🎲 À vous"
   }
 };
 
@@ -64,6 +66,7 @@ let state = {
     { name: "Team 2", score: 0 },
     { name: "Team 3", score: 0 }
   ],
+  currentTurn: 0,
   questions: [],
   boardIds: [],
   usedIds: [],
@@ -102,6 +105,7 @@ function loadSavedState() {
     try {
       const parsed = JSON.parse(saved);
       if (parsed.teams) state.teams = parsed.teams;
+      if (typeof parsed.currentTurn === "number") state.currentTurn = parsed.currentTurn;
       if (parsed.boardIds) state.boardIds = parsed.boardIds;
       if (parsed.usedIds) state.usedIds = parsed.usedIds;
     } catch (_) {}
@@ -111,6 +115,7 @@ function loadSavedState() {
 function saveState() {
   localStorage.setItem("jeopardize_state", JSON.stringify({
     teams: state.teams,
+    currentTurn: state.currentTurn,
     boardIds: state.boardIds,
     usedIds: state.usedIds
   }));
@@ -146,6 +151,20 @@ function pickRandomBoard() {
   saveState();
 }
 
+function pickRandomStartingTeam() {
+  if (state.teams.length > 0) {
+    state.currentTurn = Math.floor(Math.random() * state.teams.length);
+  } else {
+    state.currentTurn = 0;
+  }
+}
+
+function nextTurn() {
+  if (state.teams.length > 0) {
+    state.currentTurn = (state.currentTurn + 1) % state.teams.length;
+  }
+}
+
 function applyLanguage(lang) {
   state.lang = lang;
   localStorage.setItem("jeopardize_lang", lang);
@@ -155,6 +174,7 @@ function applyLanguage(lang) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
+  renderScoreboard();
 }
 
 function parseSemicolonCSV(csvText) {
@@ -206,10 +226,13 @@ function parseSemicolonCSV(csvText) {
 
 function renderScoreboard() {
   scoreboardEl.innerHTML = "";
+  const turnLabel = (I18N[state.lang] || I18N.en).yourTurn;
   state.teams.forEach((team, idx) => {
+    const isActive = idx === state.currentTurn;
     const card = document.createElement("div");
-    card.className = "team-card";
+    card.className = "team-card" + (isActive ? " active-turn" : "");
     card.innerHTML = `
+      ${isActive ? `<div class="turn-badge">${turnLabel}</div>` : ""}
       <div class="team-name" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</div>
       <div class="team-score">${team.score}</div>
       <div class="team-controls">
@@ -293,6 +316,7 @@ function openQuestion(q) {
     btn.textContent = `${team.name} (+${q.points})`;
     btn.addEventListener("click", () => {
       state.teams[idx].score += q.points;
+      nextTurn();
       markQuestionUsed(q.id);
       closeQuestionModal();
     });
@@ -330,6 +354,7 @@ function setupEventListeners() {
 
   document.getElementById("btn-no-one").addEventListener("click", () => {
     if (state.currentQuestion) {
+      nextTurn();
       markQuestionUsed(state.currentQuestion.id);
     }
     closeQuestionModal();
@@ -369,6 +394,7 @@ function setupEventListeners() {
       score: 0
     }));
     state.usedIds = [];
+    pickRandomStartingTeam();
     pickRandomBoard();
     saveState();
     renderScoreboard();
@@ -392,6 +418,7 @@ function setupEventListeners() {
   document.getElementById("btn-reset-board").addEventListener("click", () => {
     state.usedIds = [];
     state.teams.forEach(t => t.score = 0);
+    pickRandomStartingTeam();
     pickRandomBoard();
     saveState();
     renderScoreboard();
@@ -408,8 +435,10 @@ function setupEventListeners() {
       if (parsed.length > 0) {
         state.questions = parsed;
         state.usedIds = [];
+        pickRandomStartingTeam();
         pickRandomBoard();
         saveState();
+        renderScoreboard();
         renderBoard();
         settingsModal.classList.add("hidden");
       }
