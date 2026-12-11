@@ -14,6 +14,7 @@
       <span class="subtitle" data-i18n="subtitle">English Class Edition</span>
     </div>
     <div class="topbar-actions">
+      <button id="btn-rules" class="btn btn-outline btn-sm" data-i18n="rulesBtn">Rules</button>
       <button id="btn-new-game" class="btn btn-secondary btn-sm" data-i18n="newGame">New Game</button>
       <button id="btn-settings" class="btn btn-icon" aria-label="Settings" title="Settings">⚙️</button>
     </div>
@@ -28,6 +29,28 @@
       <div id="game-board" class="game-board"></div>
     </section>
   </main>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="rulesTitle">How to Play</h2>
+        <button id="btn-close-rules" class="btn-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="rules-list">
+          <li data-i18n="rule1">Form 2 to 5 teams and choose a team name.</li>
+          <li data-i18n="rule2">On their turn, a team picks a category and a point value (100 to 500).</li>
+          <li data-i18n="rule3">Read the question aloud. Teams can use a hint if needed.</li>
+          <li data-i18n="rule4">Click "Show Answer" to reveal the solution, then award the points to the winning team!</li>
+          <li data-i18n="rule5">The team with the most points when the board is cleared wins.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-got-it" class="btn btn-gold btn-block" data-i18n="gotIt">Got it, let's play!</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Question Modal -->
   <div id="question-modal" class="modal hidden" role="dialog" aria-modal="true">
