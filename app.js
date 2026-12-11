@@ -229,22 +229,8 @@ function renderScoreboard() {
       ${isActive ? `<div class="turn-badge">${turnLabel}</div>` : ""}
       <div class="team-name" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</div>
       <div class="team-score">${team.score}</div>
-      <div class="team-controls">
-        <button class="score-adj" data-idx="${idx}" data-delta="-100">-100</button>
-        <button class="score-adj" data-idx="${idx}" data-delta="100">+100</button>
-      </div>
     `;
     scoreboardEl.appendChild(card);
-  });
-
-  scoreboardEl.querySelectorAll(".score-adj").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const idx = parseInt(btn.dataset.idx, 10);
-      const delta = parseInt(btn.dataset.delta, 10);
-      state.teams[idx].score += delta;
-      saveState();
-      renderScoreboard();
-    });
   });
 }
 
