@@ -17,7 +17,13 @@ const I18N = {
     customCsvHelp: "By default, the app loads questions.csv from GitHub. You can also test a local semicolon-separated (;) CSV file here.",
     resetBoard: "Reset Current Board",
     teamDefault: "Team",
-    loadError: "Could not load questions.csv. Please check that the file exists."
+    loadError: "Could not load questions.csv. Please check that the file exists.",
+    rulesTitle: "How to Play",
+    rulesStep1: "1. Form 2 to 5 teams using the 'New Game' button.",
+    rulesStep2: "2. A team picks a category and a point value (100 to 500).",
+    rulesStep3: "3. Read the question aloud. Use 'Show Hint' if needed, then 'Show Answer' to check.",
+    rulesStep4: "4. Award the points to the team that answered correctly. The team with the most points wins!",
+    rulesStartBtn: "Got it, let's play!"
   },
   fr: {
     subtitle: "Édition Cours d'Anglais",
@@ -37,7 +43,13 @@ const I18N = {
     customCsvHelp: "Par défaut, l'application charge questions.csv depuis GitHub. Vous pouvez aussi tester un fichier CSV local (séparateur point-virgule ;) ici.",
     resetBoard: "Réinitialiser le plateau",
     teamDefault: "Équipe",
-    loadError: "Impossible de charger questions.csv. Vérifiez que le fichier existe."
+    loadError: "Impossible de charger questions.csv. Vérifiez que le fichier existe.",
+    rulesTitle: "Règles du jeu",
+    rulesStep1: "1. Formez de 2 à 5 équipes avec le bouton « Nouvelle partie ».",
+    rulesStep2: "2. Une équipe choisit un thème et un nombre de points (de 100 à 500).",
+    rulesStep3: "3. Lisez la question à voix haute. Utilisez « Voir l'indice » si besoin, puis « Voir la réponse » pour vérifier.",
+    rulesStep4: "4. Attribuez les points à l'équipe qui a trouvé la bonne réponse. L'équipe avec le plus de points gagne !",
+    rulesStartBtn: "C'est compris, on joue !"
   }
 };
 
@@ -59,6 +71,7 @@ const boardEl = document.getElementById("game-board");
 const questionModal = document.getElementById("question-modal");
 const setupModal = document.getElementById("setup-modal");
 const settingsModal = document.getElementById("settings-modal");
+const rulesModal = document.getElementById("rules-modal");
 
 // Init
 document.addEventListener("DOMContentLoaded", async () => {
@@ -69,6 +82,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadDefaultCSV();
   renderScoreboard();
   renderBoard();
+
+  if (state.usedIds.length === 0 && !sessionStorage.getItem("jeopardize_rules_seen")) {
+    rulesModal.classList.remove("hidden");
+  }
 });
 
 function loadSavedState() {
@@ -287,6 +304,17 @@ function setupEventListeners() {
     }
     closeQuestionModal();
   });
+
+  // Rules
+  const closeRules = () => {
+    rulesModal.classList.add("hidden");
+    sessionStorage.setItem("jeopardize_rules_seen", "1");
+  };
+  document.getElementById("btn-rules").addEventListener("click", () => {
+    rulesModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-close-rules").addEventListener("click", closeRules);
+  document.getElementById("btn-start-rules").addEventListener("click", closeRules);
 
   // New Game / Setup
   const teamCountSelect = document.getElementById("team-count");
