@@ -224,3 +224,144 @@ Wh-?;500;Form the question for this answer: "Something strange happened yesterda
 Wh-?;500;Form the question for this answer: "She told me she was tired.";What did she tell you?;Reported speech -> direct question
 Wh-?;500;Form the question for this answer: "If I won the lottery, I would buy a house.";What would you do if you won the lottery?;Second conditional question
 Wh-?;500;Form the question for this answer: "London is about 340 km from Paris.";How far is London from Paris?;Distance question
+Wh-?;100;Form a question for this answer: “My sister works at a hospital.”;Where does your sister work?;Ask about the place.
+Wh-?;100;Form a question for this answer: “We are waiting for the number 12 bus.”;Which bus are you waiting for?;Ask which bus.
+Wh-?;100;Form a question for this answer: “Tom bought a new laptop yesterday.”;What did Tom buy yesterday?;Use did + base verb.
+Wh-?;100;Form a question for this answer: “The keys are in the kitchen drawer.”;Where are the keys?;Ask about location.
+Wh-?;100;Form a question for this answer: “I usually have breakfast at seven.”;What time do you usually have breakfast?;Ask about the time.
+Wh-?;100;Form a question for this answer: “She chose the red one.”;Which one did she choose?;Ask about her selection.
+Wh-?;100;Form a question for this answer: “They have lived here since 2021.”;How long have they lived here?;Ask about duration.
+Wh-?;100;Form a question for this answer: “The concert was cancelled because the singer was ill.”;Why was the concert cancelled?;Ask for the reason.
+Wh-?;100;Form a question for this answer: “There are six chairs around the table.”;How many chairs are there around the table?;Ask about a countable number.
+Wh-?;100;Form a question for this answer: “Maya is speaking to her teacher.”;Who is Maya speaking to?;Ask about the person.
+Wh-?;100;Form a question for this answer: “I borrowed this coat from my cousin.”;Who did you borrow this coat from?;Ask about the lender.
+Wh-?;100;Form a question for this answer: “The train leaves from platform four.”;Which platform does the train leave from?;Ask about the platform.
+Wh-?;100;Form a question for this answer: “He has been learning French for two years.”;How long has he been learning French?;"Present perfect continuous; ask duration."
+Wh-?;100;Form a question for this answer: “The parcel arrived on Monday.”;When did the parcel arrive?;Use did + base verb.
+Wh-?;100;Form a question for this answer: “This bag belongs to Nina.”;Who does this bag belong to?;Ask about the owner.
+Wh-?;100;Form a question for this answer: “I would like a glass of water.”;What would you like?;Use would in the question.
+Wh-?;100;Form a question for this answer: “The museum is closed on Tuesdays.”;When is the museum closed?;Ask about the day.
+Wh-?;100;Form a question for this answer: “We got to the village by ferry.”;How did you get to the village?;Ask about the means of travel.
+Wh-?;100;Form a question for this answer: “I have read three chapters so far.”;How many chapters have you read so far?;Ask about a number up to now.
+Wh-?;100;Form a question for this answer: “The blue suitcase weighs 18 kilos.”;How much does the blue suitcase weigh?;Ask about weight.
+Wh-?;200;Form a question for this answer: “Oliver is wearing a green jacket.”;What is Oliver wearing?;"Present continuous; ask what."
+Wh-?;200;Form a question for this answer: “The workshop starts at half past nine.”;What time does the workshop start?;Use does + base verb.
+Wh-?;200;Form a question for this answer: “I chose this course because it includes a placement.”;Why did you choose this course?;Ask for the reason.
+Wh-?;200;Form a question for this answer: “The children have been playing in the garden.”;Where have the children been playing?;Ask about their location.
+Wh-?;200;Form a question for this answer: “There is a little milk left in the bottle.”;How much milk is left in the bottle?;Milk is uncountable.
+Wh-?;200;Form a question for this answer: “We are meeting outside the library.”;Where are you meeting?;Ask about the meeting place.
+Wh-?;200;Form a question for this answer: “A mechanic repaired my bicycle.”;Who repaired your bicycle?;"The answer is the subject; no do-support."
+Wh-?;200;Form a question for this answer: “I will send the documents tomorrow.”;When will you send the documents?;Put will before the subject.
+Wh-?;200;Form a question for this answer: “Her flight was delayed by two hours.”;How long was her flight delayed?;Ask about the length of the delay.
+Wh-?;200;Form a question for this answer: “We need two more batteries.”;How many more batteries do you need?;Ask for a count.
+Wh-?;200;Form a question for this answer: “Sam has gone to the pharmacy.”;Where has Sam gone?;Use has before the subject.
+Wh-?;200;Form a question for this answer: “I prefer tea without sugar.”;How do you prefer your tea?;Ask about the way it is served.
+Wh-?;200;Form a question for this answer: “The book was written by a Canadian journalist.”;Who was the book written by?;Ask about the agent in the passive.
+Wh-?;200;Form a question for this answer: “Their new neighbours moved in last week.”;When did their new neighbours move in?;Use did + base verb.
+Wh-?;200;Form a question for this answer: “There were twelve people at the meeting.”;How many people were at the meeting?;Ask about the number.
+Wh-?;200;Form a question for this answer: “I am saving money to buy a bicycle.”;Why are you saving money?;Ask about the purpose.
+Wh-?;200;Form a question for this answer: “The nearest post office is two streets away.”;How far away is the nearest post office?;Ask about distance.
+Wh-?;200;Form a question for this answer: “She had finished dinner before the guests arrived.”;What had she finished before the guests arrived?;Use past perfect inversion.
+Wh-?;200;Form a question for this answer: “The twins look like their mother.”;Who do the twins look like?;Ask about resemblance.
+Wh-?;200;Form a question for this answer: “We have to submit the form by Friday.”;By when do you have to submit the form?;Ask about the deadline.
+Wh-?;300;Form a question for this answer: “Leo has visited Japan twice.”;How many times has Leo visited Japan?;Ask about frequency/number of occasions.
+Wh-?;300;Form a question for this answer: “The soup tastes salty.”;How does the soup taste?;Use how to ask about a quality.
+Wh-?;300;Form a question for this answer: “I would take the earlier train.”;Which train would you take?;Ask about the choice.
+Wh-?;300;Form a question for this answer: “The team practised in the sports hall.”;Where did the team practise?;Use did + base verb.
+Wh-?;300;Form a question for this answer: “The meeting was postponed until next Thursday.”;Until when was the meeting postponed?;Ask for the new date.
+Wh-?;300;Form a question for this answer: “Her grandparents live in a small village near York.”;Where do her grandparents live?;Ask about their home.
+Wh-?;300;Form a question for this answer: “The package contains a replacement charger.”;What does the package contain?;Use does + base verb.
+Wh-?;300;Form a question for this answer: “I have been waiting here for forty minutes.”;How long have you been waiting here?;Ask about the duration.
+Wh-?;300;Form a question for this answer: “This recipe serves eight people.”;How many people does this recipe serve?;Ask about the number served.
+Wh-?;300;Form a question for this answer: “The window was broken during the storm.”;What was broken during the storm?;Ask for the thing affected.
+Wh-?;300;Form a question for this answer: “They are planning to travel by train.”;How are they planning to travel?;Ask about the method of travel.
+Wh-?;300;Form a question for this answer: “I found the missing receipt under the sofa.”;Where did you find the missing receipt?;Use did + base verb.
+Wh-?;300;Form a question for this answer: “The film lasts just under two hours.”;How long does the film last?;Ask about duration.
+Wh-?;300;Form a question for this answer: “Aisha gave the spare key to Mark.”;Who did Aisha give the spare key to?;Ask about the recipient.
+Wh-?;300;Form a question for this answer: “I would rather stay at home tonight.”;Where would you rather stay tonight?;Ask about the preferred place.
+Wh-?;300;Form a question for this answer: “The parcel should be delivered before noon.”;When should the parcel be delivered?;Place the modal before the subject.
+Wh-?;300;Form a question for this answer: “They have chosen the green curtains for the bedroom.”;Which curtains have they chosen for the bedroom?;Ask about their selection.
+Wh-?;300;Form a question for this answer: “The road was closed due to flooding.”;Why was the road closed?;Ask about the cause.
+Wh-?;300;Form a question for this answer: “My aunt used to work in a bookshop.”;Where did your aunt use to work?;Ask about a former workplace.
+Wh-?;300;Form a question for this answer: “The new café opened three months ago.”;When did the new café open?;Use simple past question form.
+Wh-?;400;Form a question for this answer: “This suitcase is lighter than mine.”;Which suitcase is lighter than yours?;Ask which item is lighter.
+Wh-?;400;Form a question for this answer: “The guests had already left when we arrived.”;Who had already left when you arrived?;Ask who was gone.
+Wh-?;400;Form a question for this answer: “We will need about an hour to finish.”;How long will you need to finish?;Ask about the amount of time.
+Wh-?;400;Form a question for this answer: “Daniel is upset with his brother.”;Who is Daniel upset with?;Ask about the person.
+Wh-?;400;Form a question for this answer: “The artist painted this mural in 2018.”;When did the artist paint this mural?;Use did + base verb.
+Wh-?;400;Form a question for this answer: “I take this route because it is quieter.”;Why do you take this route?;Ask for the reason.
+Wh-?;400;Form a question for this answer: “There is a pharmacy opposite the station.”;What is opposite the station?;Ask what is located there.
+Wh-?;400;Form a question for this answer: “The parcel was addressed to Mrs Patel.”;Who was the parcel addressed to?;Ask for the addressee.
+Wh-?;400;Form a question for this answer: “He earns about £2,000 a month.”;How much does he earn a month?;Ask about the amount of money.
+Wh-?;400;Form a question for this answer: “The children will be staying with their grandparents.”;Who will the children be staying with?;Ask about their hosts.
+Wh-?;400;Form a question for this answer: “We have run out of printer paper.”;What have you run out of?;Ask about the missing supply.
+Wh-?;400;Form a question for this answer: “The guide spoke slowly so that everyone could understand.”;How did the guide speak?;Ask about the manner.
+Wh-?;400;Form a question for this answer: “It takes fifteen minutes to cycle to work.”;How long does it take to cycle to work?;Ask about travel time.
+Wh-?;400;Form a question for this answer: “The last time I saw her was in April.”;When was the last time you saw her?;Ask about the last occasion.
+Wh-?;400;Form a question for this answer: “I wish I had brought an umbrella.”;What do you wish you had brought?;Ask about the wished-for object.
+Wh-?;400;Form a question for this answer: “The report was checked by two editors.”;How many editors checked the report?;Ask for the number of editors.
+Wh-?;400;Form a question for this answer: “We are looking forward to the school holidays.”;What are you looking forward to?;Ask what is anticipated.
+Wh-?;400;Form a question for this answer: “She can solve the puzzle without help.”;What can she solve without help?;Put can before the subject.
+Wh-?;400;Form a question for this answer: “The new bridge connects the two villages.”;What does the new bridge connect?;Use does + base verb.
+Wh-?;400;Form a question for this answer: “I have never tried Korean food.”;What kind of food have you never tried?;Ask about the type of food.
+Wh-?;500;Form a question for this answer: “The library closes at six on Saturdays.”;What time does the library close on Saturdays?;Use does + base verb.
+Wh-?;500;Form a question for this answer: “Mum asked me to water the plants.”;What did Mum ask you to do?;Ask about the requested action.
+Wh-?;500;Form a question for this answer: “The hikers reached the summit before sunrise.”;When did the hikers reach the summit?;Use did + base verb.
+Wh-?;500;Form a question for this answer: “The vase belongs to my grandmother.”;Who does the vase belong to?;Ask about ownership.
+Wh-?;500;Form a question for this answer: “I would choose the smaller apartment.”;Which apartment would you choose?;Ask about a preference.
+Wh-?;500;Form a question for this answer: “We have been friends since primary school.”;How long have you been friends?;Ask about duration.
+Wh-?;500;Form a question for this answer: “The chef added lemon juice to the sauce.”;What did the chef add to the sauce?;Use did + base verb.
+Wh-?;500;Form a question for this answer: “The nearest cash machine is inside the supermarket.”;Where is the nearest cash machine?;Ask about location.
+Wh-?;500;Form a question for this answer: “The class will begin after the break.”;When will the class begin?;Ask about timing.
+Wh-?;500;Form a question for this answer: “My phone battery lasts about a day.”;How long does your phone battery last?;Ask about duration.
+Wh-?;500;Form a question for this answer: “The letter was delivered to the wrong address.”;Where was the letter delivered?;Ask about the destination.
+Wh-?;500;Form a question for this answer: “We need three metres of blue fabric.”;How much blue fabric do you need?;Fabric is measured as an amount.
+Wh-?;500;Form a question for this answer: “That woman over there is our new head teacher.”;Who is that woman over there?;Ask for a person’s identity.
+Wh-?;500;Form a question for this answer: “He was repairing the fence when it began to rain.”;What was he repairing when it began to rain?;Ask about the object of the action.
+Wh-?;500;Form a question for this answer: “The team won the match by two goals.”;By how many goals did the team win the match?;Ask about the margin.
+Wh-?;500;Form a question for this answer: “I would visit Iceland if I had more holiday time.”;Where would you visit if you had more holiday time?;Ask about the imagined destination.
+Wh-?;500;Form a question for this answer: “The old theatre is being renovated by a local company.”;Who is renovating the old theatre?;Ask for the agent of the passive.
+Wh-?;500;Form a question for this answer: “The meeting lasted longer than expected.”;How long did the meeting last?;Use did + base verb.
+Wh-?;500;Form a question for this answer: “I sent the invitation to everyone on the team.”;Who did you send the invitation to?;Ask about the recipients.
+Wh-?;500;Form a question for this answer: “She has worked at the clinic since she graduated.”;Since when has she worked at the clinic?;Ask for the starting point.
+Grammar & Tenses;100;Complete: “By the time you call, I _____ (to finish) dinner.”;will have finished;Future perfect for an action completed before a future time.
+Grammar & Tenses;100;Choose the correct form: “Neither of the answers _____ correct.” (is / are);is;Neither is treated as singular in formal standard English.
+Grammar & Tenses;100;Complete: “I wish it _____ (to stop) raining.”;would stop;Wish + would for a desired change.
+Grammar & Tenses;100;Rewrite in reported speech: “I am tired,” he said.;He said (that) he was tired.;Backshift the present tense after a past reporting verb.
+Grammar & Tenses;100;Complete: “If you _____ (to heat) ice, it melts.”;heat;Zero conditional: present simple in both clauses.
+Grammar & Tenses;100;Choose: “She has _____ finished the report.” (already / yet);already;Use already in affirmative present perfect clauses.
+Grammar & Tenses;100;Complete: “The emails _____ (to send) every morning.”;are sent;Present simple passive.
+Grammar & Tenses;100;Choose the correct form: “There is _____ information on this page than on the old one.” (less / fewer);less;Information is uncountable.
+Grammar & Tenses;100;Complete: “When I got home, my brother _____ (to cook) dinner.”;was cooking;Past continuous for an action in progress at that time.
+Grammar & Tenses;100;Correct the error: “She suggested to take a taxi.”;She suggested taking a taxi.;Suggest is followed by a gerund, not to + infinitive.
+Grammar & Tenses;200;"Complete: “You _____ (not / to park) here; it is a bus stop.”";must not park;Use must not for prohibition.
+Grammar & Tenses;200;Choose: “This is the first time I _____ (to eat) sushi.”;have eaten;Present perfect with “This is the first time…”.
+Grammar & Tenses;200;Complete: “If he _____ (to leave) now, he will catch the train.”;leaves;First conditional: present simple in the if-clause.
+Grammar & Tenses;200;Rewrite using a question tag: “You have met my sister, _____?”;haven’t you?;Positive statement takes a negative tag.
+Grammar & Tenses;200;Choose: “Each student _____ a copy of the timetable.” (has / have);has;Each takes a singular verb.
+Grammar & Tenses;200;Complete: “I _____ (to wait) for an hour before the bus finally came.”;had been waiting;Past perfect continuous emphasizes duration before a past event.
+Grammar & Tenses;200;Choose the correct form: “He is interested in _____ (to learn) Portuguese.”;learning;A preposition is followed by a gerund.
+Grammar & Tenses;200;Complete: “This time next week, we _____ (to lie) on a beach.”;will be lying;Future continuous for an action in progress at a future time.
+Grammar & Tenses;200;Choose: “The man _____ car was stolen called the police.” (whose / who’s);whose;Whose is the possessive relative pronoun.
+Grammar & Tenses;200;Complete: “I would have called you if I _____ (to know) your number.”;had known;Third conditional uses past perfect in the if-clause.
+Grammar & Tenses;300;Change to the passive: “They are building a new sports centre.”;A new sports centre is being built.;Present continuous passive: is being + past participle.
+Grammar & Tenses;300;Correct the error: “I have seen him yesterday.”;I saw him yesterday.;Use past simple with a finished time such as yesterday.
+Grammar & Tenses;300;Complete: “She _____ (to work) at the shop when she was a student.”;worked;Past simple for a completed period in the past.
+Grammar & Tenses;300;Choose: “There were _____ people at the lecture than we expected.” (less / fewer);fewer;People is a countable plural noun.
+Grammar & Tenses;300;"Complete: “You _____ (to better) take a warm coat; it may snow.”";had better;Had better gives strong advice.
+Grammar & Tenses;300;Rewrite with “too”: “The box is so heavy that I cannot lift it.”;The box is too heavy for me to lift.;Too + adjective + infinitive expresses excess.
+Grammar & Tenses;300;Complete: “He asked whether I _____ (to need) any help.”;needed;Reported question backshift.
+Grammar & Tenses;300;Choose: “I have known them _____ we were children.” (for / since);since;Since introduces the starting point.
+Grammar & Tenses;300;Complete: “The children _____ (to sleep) when the alarm went off.”;were sleeping;Past continuous describes an interrupted action.
+Grammar & Tenses;300;Correct the error: “She can sings beautifully.”;She can sing beautifully.;A modal verb is followed by the base form.
+Grammar & Tenses;400;Complete: “If I _____ (to have) more time, I would join the club.”;had;Second conditional uses past simple in the if-clause.
+Grammar & Tenses;400;Choose: “We need _____ eggs for the cake.” (a little / a few);a few;Eggs are countable plural.
+Grammar & Tenses;400;Complete: “The package _____ (to deliver) before noon yesterday.”;was delivered;Past simple passive.
+Grammar & Tenses;400;Rewrite using “although”: “It was cold. We went swimming.”;Although it was cold, we went swimming.;Although introduces a contrast clause.
+Grammar & Tenses;400;Complete: “She _____ (to study) when the power went out.”;was studying;Past continuous for the interrupted action.
+Grammar & Tenses;400;Choose: “I would rather you _____ (to tell) me the truth.”;told;Would rather + subject + past simple for a present preference.
+Grammar & Tenses;400;Complete: “By next June, they _____ (to live) here for a decade.”;will have lived;Future perfect with a duration up to a future point.
+Grammar & Tenses;400;Choose: “There isn’t _____ sugar left.” (many / much);much;Sugar is uncountable.
+Grammar & Tenses;400;Correct the error: “He explained me the problem.”;He explained the problem to me.;Explain takes an object, then “to” before the listener.
+Grammar & Tenses;400;Complete: “I _____ (to not see) her since the conference.”;have not seen;Present perfect with since.
+Grammar & Tenses;500;Choose: “The more you pra
