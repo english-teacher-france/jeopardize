@@ -3,9 +3,7 @@ const I18N = {
     subtitle: "English Class Edition",
     rulesBtn: "Rules",
     newGame: "New Game",
-    hintLabel: "Hint:",
     answerLabel: "Answer",
-    showHint: "Show Hint",
     showAnswer: "Show Answer",
     whoScored: "Who answered correctly?",
     noOne: "No one / Skip",
@@ -25,7 +23,7 @@ const I18N = {
     rulesTitle: "How to Play",
     rule1: "Form 2 to 5 teams and choose a team name.",
     rule2: "On their turn, a team picks a category and a point value (100 to 500).",
-    rule3: "Read the question aloud. If they miss, other teams can buzz in to steal! Teams can use a hint if needed.",
+    rule3: "Read the question aloud. If they miss, other teams can buzz in to steal!",
     rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team (they keep/take control of the board). If no one answers, the initial team keeps control.",
     rule5: "The team with the most points when the board is cleared wins.",
     gotIt: "Got it, let's play!",
@@ -35,9 +33,7 @@ const I18N = {
     subtitle: "Édition Cours d'Anglais",
     rulesBtn: "Règles",
     newGame: "Nouvelle partie",
-    hintLabel: "Indice :",
     answerLabel: "Réponse",
-    showHint: "Voir l'indice",
     showAnswer: "Voir la réponse",
     whoScored: "Qui a trouvé la bonne réponse ?",
     noOne: "Personne / Passer",
@@ -57,7 +53,7 @@ const I18N = {
     rulesTitle: "Règles du jeu",
     rule1: "Formez de 2 à 5 équipes et choisissez un nom d'équipe.",
     rule2: "À tour de rôle, une équipe choisit un thème et un nombre de points (100 à 500).",
-    rule3: "Lisez la question à voix haute. Si l'équipe se trompe, les autres peuvent buzzer pour tenter de répondre ! Un indice peut être utilisé si besoin.",
+    rule3: "Lisez la question à voix haute. Si l'équipe se trompe, les autres peuvent buzzer pour tenter de répondre !",
     rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante (elle garde/prend la main). Si personne ne trouve, l'équipe initiale garde la main.",
     rule5: "L'équipe avec le plus de points à la fin du plateau remporte la partie.",
     gotIt: "C'est compris, on joue !",
@@ -230,8 +226,7 @@ function parseSemicolonCSV(csvText) {
         category: cols[0],
         points: parseInt(cols[1], 10) || 100,
         question: cols[2],
-        answer: cols[3],
-        hint: cols[4] || ""
+        answer: cols[3]
       });
     }
   }
@@ -338,15 +333,10 @@ function openQuestion(q) {
   document.getElementById("q-category").textContent = q.category;
   document.getElementById("q-points").textContent = `${q.points} pts`;
   document.getElementById("q-text").textContent = q.question;
-  document.getElementById("q-hint").textContent = q.hint;
   document.getElementById("q-answer").textContent = q.answer;
 
-  document.getElementById("q-hint-box").classList.add("hidden");
   document.getElementById("q-answer-box").classList.add("hidden");
   document.getElementById("award-section").classList.add("hidden");
-
-  const showHintBtn = document.getElementById("btn-show-hint");
-  showHintBtn.classList.toggle("hidden", !q.hint);
 
   const awardButtons = document.getElementById("award-buttons");
   awardButtons.innerHTML = "";
@@ -382,10 +372,6 @@ function closeQuestionModal() {
 
 function setupEventListeners() {
   document.getElementById("btn-close-q").addEventListener("click", closeQuestionModal);
-
-  document.getElementById("btn-show-hint").addEventListener("click", () => {
-    document.getElementById("q-hint-box").classList.remove("hidden");
-  });
 
   document.getElementById("btn-show-answer").addEventListener("click", () => {
     document.getElementById("q-answer-box").classList.remove("hidden");
