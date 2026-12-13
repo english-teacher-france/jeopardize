@@ -25,7 +25,7 @@ const I18N = {
     rule1: "Form 2 to 5 teams and choose a team name.",
     rule2: "On their turn, a team picks a category and a point value (100 to 500).",
     rule3: "Read the question aloud. If they miss, other teams can buzz in to steal!",
-    rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team (they keep/take control of the board). If no one answers, the initial team keeps control.",
+    rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team (they keep/take control of the board). If no one answers, the turn passes to the next team.",
     rule5: "The team with the most points when the board is cleared wins.",
     gotIt: "Got it, let's play!",
     yourTurn: "🎲 Your turn"
@@ -56,7 +56,7 @@ const I18N = {
     rule1: "Formez de 2 à 5 équipes et choisissez un nom d'équipe.",
     rule2: "À tour de rôle, une équipe choisit un thème et un nombre de points (100 à 500).",
     rule3: "Lisez la question à voix haute. Si l'équipe se trompe, les autres peuvent buzzer pour tenter de répondre !",
-    rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante (elle garde/prend la main). Si personne ne trouve, l'équipe initiale garde la main.",
+    rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante (elle garde/prend la main). Si personne ne trouve, le tour passe à l'équipe suivante.",
     rule5: "L'équipe avec le plus de points à la fin du plateau remporte la partie.",
     gotIt: "C'est compris, on joue !",
     yourTurn: "🎲 À vous"
@@ -427,6 +427,9 @@ function setupEventListeners() {
   });
 
   document.getElementById("btn-no-one").addEventListener("click", () => {
+    if (state.teams.length > 0) {
+      state.currentTurn = (state.currentTurn + 1) % state.teams.length;
+    }
     if (state.currentQuestion) {
       markQuestionUsed(state.currentQuestion.id);
     }
