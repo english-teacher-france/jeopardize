@@ -58,6 +58,7 @@
       <div class="modal-header">
         <span id="q-category" class="badge"></span>
         <span id="q-points" class="badge badge-gold"></span>
+        <span id="q-timer" class="badge badge-timer">01:00</span>
         <button id="btn-close-q" class="btn-close" aria-label="Close">✕</button>
       </div>
 
@@ -120,6 +121,14 @@
         <select id="lang-select" class="input">
           <option value="en">English (Default)</option>
           <option value="fr">Français</option>
+        </select>
+
+        <label class="field-label" for="timer-select" data-i18n="timerLabel">Question Timer</label>
+        <select id="timer-select" class="input">
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="90">90s</option>
+          <option value="120">120s</option>
         </select>
 
         <div class="setting-divider"></div>
