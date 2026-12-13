@@ -13,6 +13,7 @@ const I18N = {
     settingsTitle: "Settings",
     languageLabel: "Language",
     timerLabel: "Question Timer",
+    negativePointsLabel: "Negative points",
     categoriesLabel: "Active Categories",
     selectAll: "Select All",
     minOneCategory: "Please keep at least one category active.",
@@ -44,6 +45,7 @@ const I18N = {
     settingsTitle: "Paramètres",
     languageLabel: "Langue",
     timerLabel: "Minuterie des questions",
+    negativePointsLabel: "Points négatifs",
     categoriesLabel: "Catégories actives",
     selectAll: "Tout cocher",
     minOneCategory: "Veuillez garder au moins une catégorie active.",
@@ -66,6 +68,7 @@ const I18N = {
 let state = {
   lang: localStorage.getItem("jeopardize_lang") || "en",
   timerDuration: parseInt(localStorage.getItem("jeopardize_timer"), 10) || 60,
+  negativePoints: localStorage.getItem("jeopardize_negative_points") === "true",
   teams: [
     { name: "Team 1", score: 0 },
     { name: "Team 2", score: 0 },
@@ -96,6 +99,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   applyLanguage(state.lang);
   document.getElementById("lang-select").value = state.lang;
   document.getElementById("timer-select").value = String(state.timerDuration);
+  document.getElementById("negative-points-toggle").checked = state.negativePoints;
   setupEventListeners();
   await loadDefaultCSV();
   syncActiveCategories();
@@ -390,6 +394,9 @@ function openQuestion(q) {
     btn.className = "btn";
     btn.textContent = `${team.name} (+${q.points})`;
     btn.addEventListener("click", () => {
+      if (state.negativePoints && idx !== state.currentTurn && state.teams[state.currentTurn]) {
+        state.teams[state.currentTurn].score -= q.points;
+      }
       state.teams[idx].score += q.points;
       state.currentTurn = idx;
       markQuestionUsed(q.id);
@@ -427,6 +434,9 @@ function setupEventListeners() {
   });
 
   document.getElementById("btn-no-one").addEventListener("click", () => {
+    if (state.negativePoints && state.currentQuestion && state.teams[state.currentTurn]) {
+      state.teams[state.currentTurn].score -= state.currentQuestion.points;
+    }
     if (state.teams.length > 0) {
       state.currentTurn = (state.currentTurn + 1) % state.teams.length;
     }
@@ -503,6 +513,11 @@ function setupEventListeners() {
   document.getElementById("timer-select").addEventListener("change", (e) => {
     state.timerDuration = parseInt(e.target.value, 10) || 60;
     localStorage.setItem("jeopardize_timer", String(state.timerDuration));
+  });
+
+  document.getElementById("negative-points-toggle").addEventListener("change", (e) => {
+    state.negativePoints = e.target.checked;
+    localStorage.setItem("jeopardize_negative_points", String(state.negativePoints));
   });
 
   document.getElementById("btn-reset-board").addEventListener("click", () => {
