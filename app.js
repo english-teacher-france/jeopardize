@@ -12,6 +12,7 @@ const I18N = {
     startGame: "Start Game",
     settingsTitle: "Settings",
     languageLabel: "Language",
+    timerLabel: "Question Timer",
     categoriesLabel: "Active Categories",
     selectAll: "Select All",
     minOneCategory: "Please keep at least one category active.",
@@ -42,6 +43,7 @@ const I18N = {
     startGame: "Lancer la partie",
     settingsTitle: "Paramètres",
     languageLabel: "Langue",
+    timerLabel: "Minuterie des questions",
     categoriesLabel: "Catégories actives",
     selectAll: "Tout cocher",
     minOneCategory: "Veuillez garder au moins une catégorie active.",
@@ -63,6 +65,7 @@ const I18N = {
 
 let state = {
   lang: localStorage.getItem("jeopardize_lang") || "en",
+  timerDuration: parseInt(localStorage.getItem("jeopardize_timer"), 10) || 60,
   teams: [
     { name: "Team 1", score: 0 },
     { name: "Team 2", score: 0 },
@@ -75,6 +78,9 @@ let state = {
   usedIds: [],
   currentQuestion: null
 };
+
+let timerInterval = null;
+let timeLeft = 0;
 
 // Elements
 const scoreboardEl = document.getElementById("scoreboard");
@@ -89,6 +95,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadSavedState();
   applyLanguage(state.lang);
   document.getElementById("lang-select").value = state.lang;
+  document.getElementById("timer-select").value = String(state.timerDuration);
   setupEventListeners();
   await loadDefaultCSV();
   syncActiveCategories();
@@ -328,6 +335,44 @@ function renderCategoryCheckboxes() {
   });
 }
 
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+  const timerEl = document.getElementById("q-timer");
+  if (!timerEl) return;
+  timerEl.textContent = formatTime(Math.max(0, timeLeft));
+  timerEl.classList.remove("warning", "expired");
+  if (timeLeft <= 0) {
+    timerEl.classList.add("expired");
+  } else if (timeLeft <= 10) {
+    timerEl.classList.add("warning");
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  timeLeft = state.timerDuration;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      stopTimer();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
 function openQuestion(q) {
   state.currentQuestion = q;
   document.getElementById("q-category").textContent = q.category;
@@ -353,6 +398,7 @@ function openQuestion(q) {
     awardButtons.appendChild(btn);
   });
 
+  startTimer();
   questionModal.classList.remove("hidden");
 }
 
@@ -366,6 +412,7 @@ function markQuestionUsed(id) {
 }
 
 function closeQuestionModal() {
+  stopTimer();
   questionModal.classList.add("hidden");
   state.currentQuestion = null;
 }
@@ -374,6 +421,7 @@ function setupEventListeners() {
   document.getElementById("btn-close-q").addEventListener("click", closeQuestionModal);
 
   document.getElementById("btn-show-answer").addEventListener("click", () => {
+    stopTimer();
     document.getElementById("q-answer-box").classList.remove("hidden");
     document.getElementById("award-section").classList.remove("hidden");
   });
@@ -447,6 +495,11 @@ function setupEventListeners() {
 
   document.getElementById("lang-select").addEventListener("change", (e) => {
     applyLanguage(e.target.value);
+  });
+
+  document.getElementById("timer-select").addEventListener("change", (e) => {
+    state.timerDuration = parseInt(e.target.value, 10) || 60;
+    localStorage.setItem("jeopardize_timer", String(state.timerDuration));
   });
 
   document.getElementById("btn-reset-board").addEventListener("click", () => {
