@@ -325,10 +325,20 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes timer-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
 .badge-timer.warning {
   background: var(--gold);
   color: #071133;
   border-color: var(--gold);
+  animation: timer-blink 0.8s ease-in-out infinite;
 }
 
 .badge-timer.expired {
