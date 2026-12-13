@@ -41,7 +41,7 @@
         <ul class="rules-list">
           <li data-i18n="rule1">Form 2 to 5 teams and choose a team name.</li>
           <li data-i18n="rule2">On their turn, a team picks a category and a point value (100 to 500).</li>
-          <li data-i18n="rule3">Read the question aloud. Teams can use a hint if needed.</li>
+          <li data-i18n="rule3">Read the question aloud. If they miss, other teams can buzz in to steal!</li>
           <li data-i18n="rule4">Click "Show Answer" to reveal the solution, then award the points to the winning team!</li>
           <li data-i18n="rule5">The team with the most points when the board is cleared wins.</li>
         </ul>
@@ -58,15 +58,12 @@
       <div class="modal-header">
         <span id="q-category" class="badge"></span>
         <span id="q-points" class="badge badge-gold"></span>
+        <span id="q-timer" class="badge badge-timer">01:00</span>
         <button id="btn-close-q" class="btn-close" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
         <p id="q-text" class="question-text"></p>
-
-        <div id="q-hint-box" class="hint-box hidden">
-          <strong data-i18n="hintLabel">Hint:</strong> <span id="q-hint"></span>
-        </div>
 
         <div id="q-answer-box" class="answer-box hidden">
           <div class="answer-label" data-i18n="answerLabel">Answer</div>
@@ -76,7 +73,6 @@
 
       <div class="modal-footer">
         <div class="q-utility-actions">
-          <button id="btn-show-hint" class="btn btn-outline" data-i18n="showHint">Show Hint</button>
           <button id="btn-show-answer" class="btn btn-gold" data-i18n="showAnswer">Show Answer</button>
         </div>
 
@@ -126,6 +122,19 @@
           <option value="en">English (Default)</option>
           <option value="fr">Français</option>
         </select>
+
+        <label class="field-label" for="timer-select" data-i18n="timerLabel">Question Timer</label>
+        <select id="timer-select" class="input">
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="90">90s</option>
+          <option value="120">120s</option>
+        </select>
+
+        <label class="category-checkbox-item">
+          <input type="checkbox" id="negative-points-toggle" />
+          <span data-i18n="negativePointsLabel">Negative points</span>
+        </label>
 
         <div class="setting-divider"></div>
 

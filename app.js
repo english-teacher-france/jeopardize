@@ -3,9 +3,7 @@ const I18N = {
     subtitle: "English Class Edition",
     rulesBtn: "Rules",
     newGame: "New Game",
-    hintLabel: "Hint:",
     answerLabel: "Answer",
-    showHint: "Show Hint",
     showAnswer: "Show Answer",
     whoScored: "Who answered correctly?",
     noOne: "No one / Skip",
@@ -14,6 +12,8 @@ const I18N = {
     startGame: "Start Game",
     settingsTitle: "Settings",
     languageLabel: "Language",
+    timerLabel: "Question Timer",
+    negativePointsLabel: "Negative points",
     categoriesLabel: "Active Categories",
     selectAll: "Select All",
     minOneCategory: "Please keep at least one category active.",
@@ -25,8 +25,8 @@ const I18N = {
     rulesTitle: "How to Play",
     rule1: "Form 2 to 5 teams and choose a team name.",
     rule2: "On their turn, a team picks a category and a point value (100 to 500).",
-    rule3: "Read the question aloud. If they miss, other teams can buzz in to steal! Teams can use a hint if needed.",
-    rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team (they keep/take control of the board). If no one answers, the initial team keeps control.",
+    rule3: "Read the question aloud. If they miss, other teams can buzz in to steal!",
+    rule4: "Click \"Show Answer\" to reveal the solution, then award the points to the winning team (they keep/take control of the board). If no one answers, the turn passes to the next team.",
     rule5: "The team with the most points when the board is cleared wins.",
     gotIt: "Got it, let's play!",
     yourTurn: "🎲 Your turn"
@@ -35,9 +35,7 @@ const I18N = {
     subtitle: "Édition Cours d'Anglais",
     rulesBtn: "Règles",
     newGame: "Nouvelle partie",
-    hintLabel: "Indice :",
     answerLabel: "Réponse",
-    showHint: "Voir l'indice",
     showAnswer: "Voir la réponse",
     whoScored: "Qui a trouvé la bonne réponse ?",
     noOne: "Personne / Passer",
@@ -46,6 +44,8 @@ const I18N = {
     startGame: "Lancer la partie",
     settingsTitle: "Paramètres",
     languageLabel: "Langue",
+    timerLabel: "Minuterie des questions",
+    negativePointsLabel: "Points négatifs",
     categoriesLabel: "Catégories actives",
     selectAll: "Tout cocher",
     minOneCategory: "Veuillez garder au moins une catégorie active.",
@@ -57,8 +57,8 @@ const I18N = {
     rulesTitle: "Règles du jeu",
     rule1: "Formez de 2 à 5 équipes et choisissez un nom d'équipe.",
     rule2: "À tour de rôle, une équipe choisit un thème et un nombre de points (100 à 500).",
-    rule3: "Lisez la question à voix haute. Si l'équipe se trompe, les autres peuvent buzzer pour tenter de répondre ! Un indice peut être utilisé si besoin.",
-    rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante (elle garde/prend la main). Si personne ne trouve, l'équipe initiale garde la main.",
+    rule3: "Lisez la question à voix haute. Si l'équipe se trompe, les autres peuvent buzzer pour tenter de répondre !",
+    rule4: "Cliquez sur « Voir la réponse » pour révéler la solution, puis attribuez les points à l'équipe gagnante (elle garde/prend la main). Si personne ne trouve, le tour passe à l'équipe suivante.",
     rule5: "L'équipe avec le plus de points à la fin du plateau remporte la partie.",
     gotIt: "C'est compris, on joue !",
     yourTurn: "🎲 À vous"
@@ -67,6 +67,8 @@ const I18N = {
 
 let state = {
   lang: localStorage.getItem("jeopardize_lang") || "en",
+  timerDuration: parseInt(localStorage.getItem("jeopardize_timer"), 10) || 60,
+  negativePoints: localStorage.getItem("jeopardize_negative_points") === "true",
   teams: [
     { name: "Team 1", score: 0 },
     { name: "Team 2", score: 0 },
@@ -79,6 +81,9 @@ let state = {
   usedIds: [],
   currentQuestion: null
 };
+
+let timerInterval = null;
+let timeLeft = 0;
 
 // Elements
 const scoreboardEl = document.getElementById("scoreboard");
@@ -93,6 +98,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadSavedState();
   applyLanguage(state.lang);
   document.getElementById("lang-select").value = state.lang;
+  document.getElementById("timer-select").value = String(state.timerDuration);
+  document.getElementById("negative-points-toggle").checked = state.negativePoints;
   setupEventListeners();
   await loadDefaultCSV();
   syncActiveCategories();
@@ -230,8 +237,7 @@ function parseSemicolonCSV(csvText) {
         category: cols[0],
         points: parseInt(cols[1], 10) || 100,
         question: cols[2],
-        answer: cols[3],
-        hint: cols[4] || ""
+        answer: cols[3]
       });
     }
   }
@@ -333,20 +339,53 @@ function renderCategoryCheckboxes() {
   });
 }
 
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+  const timerEl = document.getElementById("q-timer");
+  if (!timerEl) return;
+  timerEl.textContent = formatTime(Math.max(0, timeLeft));
+  timerEl.classList.remove("warning", "expired");
+  if (timeLeft <= 0) {
+    timerEl.classList.add("expired");
+  } else if (timeLeft <= 10) {
+    timerEl.classList.add("warning");
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  timeLeft = state.timerDuration;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      stopTimer();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
 function openQuestion(q) {
   state.currentQuestion = q;
   document.getElementById("q-category").textContent = q.category;
   document.getElementById("q-points").textContent = `${q.points} pts`;
   document.getElementById("q-text").textContent = q.question;
-  document.getElementById("q-hint").textContent = q.hint;
   document.getElementById("q-answer").textContent = q.answer;
 
-  document.getElementById("q-hint-box").classList.add("hidden");
   document.getElementById("q-answer-box").classList.add("hidden");
   document.getElementById("award-section").classList.add("hidden");
-
-  const showHintBtn = document.getElementById("btn-show-hint");
-  showHintBtn.classList.toggle("hidden", !q.hint);
 
   const awardButtons = document.getElementById("award-buttons");
   awardButtons.innerHTML = "";
@@ -355,6 +394,9 @@ function openQuestion(q) {
     btn.className = "btn";
     btn.textContent = `${team.name} (+${q.points})`;
     btn.addEventListener("click", () => {
+      if (state.negativePoints && idx !== state.currentTurn && state.teams[state.currentTurn]) {
+        state.teams[state.currentTurn].score -= q.points;
+      }
       state.teams[idx].score += q.points;
       state.currentTurn = idx;
       markQuestionUsed(q.id);
@@ -363,6 +405,7 @@ function openQuestion(q) {
     awardButtons.appendChild(btn);
   });
 
+  startTimer();
   questionModal.classList.remove("hidden");
 }
 
@@ -376,6 +419,7 @@ function markQuestionUsed(id) {
 }
 
 function closeQuestionModal() {
+  stopTimer();
   questionModal.classList.add("hidden");
   state.currentQuestion = null;
 }
@@ -383,16 +427,19 @@ function closeQuestionModal() {
 function setupEventListeners() {
   document.getElementById("btn-close-q").addEventListener("click", closeQuestionModal);
 
-  document.getElementById("btn-show-hint").addEventListener("click", () => {
-    document.getElementById("q-hint-box").classList.remove("hidden");
-  });
-
   document.getElementById("btn-show-answer").addEventListener("click", () => {
+    stopTimer();
     document.getElementById("q-answer-box").classList.remove("hidden");
     document.getElementById("award-section").classList.remove("hidden");
   });
 
   document.getElementById("btn-no-one").addEventListener("click", () => {
+    if (state.negativePoints && state.currentQuestion && state.teams[state.currentTurn]) {
+      state.teams[state.currentTurn].score -= state.currentQuestion.points;
+    }
+    if (state.teams.length > 0) {
+      state.currentTurn = (state.currentTurn + 1) % state.teams.length;
+    }
     if (state.currentQuestion) {
       markQuestionUsed(state.currentQuestion.id);
     }
@@ -461,6 +508,16 @@ function setupEventListeners() {
 
   document.getElementById("lang-select").addEventListener("change", (e) => {
     applyLanguage(e.target.value);
+  });
+
+  document.getElementById("timer-select").addEventListener("change", (e) => {
+    state.timerDuration = parseInt(e.target.value, 10) || 60;
+    localStorage.setItem("jeopardize_timer", String(state.timerDuration));
+  });
+
+  document.getElementById("negative-points-toggle").addEventListener("change", (e) => {
+    state.negativePoints = e.target.checked;
+    localStorage.setItem("jeopardize_negative_points", String(state.negativePoints));
   });
 
   document.getElementById("btn-reset-board").addEventListener("click", () => {
