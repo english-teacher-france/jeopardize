@@ -318,6 +318,25 @@ body {
   color: #071133;
 }
 
+.badge-timer {
+  background: #132c75;
+  color: var(--text-light);
+  border: 1px solid #3558c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-timer.warning {
+  background: var(--gold);
+  color: #071133;
+  border-color: var(--gold);
+}
+
+.badge-timer.expired {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
 .question-text {
   font-size: 1.25rem;
   line-height: 1.45;
