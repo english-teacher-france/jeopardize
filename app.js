@@ -67,6 +67,7 @@ const I18N = {
 
 let state = {
   lang: localStorage.getItem("jeopardize_lang") || "en",
+  theme: localStorage.getItem("jeopardize_theme") || "dark",
   timerDuration: parseInt(localStorage.getItem("jeopardize_timer"), 10) || 60,
   negativePoints: localStorage.getItem("jeopardize_negative_points") === "true",
   teams: [
@@ -96,6 +97,7 @@ const rulesModal = document.getElementById("rules-modal");
 // Init
 document.addEventListener("DOMContentLoaded", async () => {
   loadSavedState();
+  applyTheme(state.theme);
   applyLanguage(state.lang);
   document.getElementById("lang-select").value = state.lang;
   document.getElementById("timer-select").value = String(state.timerDuration);
@@ -113,6 +115,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     rulesModal.classList.remove("hidden");
   }
 });
+
+function applyTheme(theme) {
+  state.theme = theme;
+  localStorage.setItem("jeopardize_theme", theme);
+  document.documentElement.setAttribute("data-theme", theme);
+  document.body.classList.toggle("light-theme", theme === "light");
+  const btnTheme = document.getElementById("btn-theme");
+  if (btnTheme) {
+    btnTheme.textContent = theme === "light" ? "🌙" : "☀️";
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute("content", theme === "light" ? "#ffffff" : "#0b1b4a");
+  }
+}
 
 function loadSavedState() {
   const saved = localStorage.getItem("jeopardize_state");
@@ -425,6 +442,10 @@ function closeQuestionModal() {
 }
 
 function setupEventListeners() {
+  document.getElementById("btn-theme")?.addEventListener("click", () => {
+    applyTheme(state.theme === "light" ? "dark" : "light");
+  });
+
   document.getElementById("btn-close-q").addEventListener("click", closeQuestionModal);
 
   document.getElementById("btn-show-answer").addEventListener("click", () => {

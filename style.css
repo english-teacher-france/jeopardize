@@ -4,6 +4,20 @@
   --bg-tile: #142c75;
   --bg-tile-hover: #1d3d9e;
   --bg-tile-used: #0a163d;
+  --bg-topbar: #050d26;
+  --border-topbar: #1a327a;
+  --bg-category: #0b1b4a;
+  --border-primary: #2a4bb3;
+  --border-card: #244094;
+  --border-modal: #2d4fb8;
+  --border-tile-used: #132357;
+  --bg-secondary-btn: #233c8c;
+  --bg-badge: #1d3d9e;
+  --bg-timer: #132c75;
+  --border-timer: #3558c7;
+  --bg-surface-subtle: rgba(255, 255, 255, 0.06);
+  --bg-btn-close: rgba(255, 255, 255, 0.1);
+  --modal-overlay: rgba(3, 8, 26, 0.85);
   --gold: #f5b700;
   --gold-hover: #ffd038;
   --text-light: #ffffff;
@@ -11,6 +25,34 @@
   --danger: #e04f5f;
   --success: #2ecc71;
   --radius: 12px;
+}
+
+body.light-theme {
+  --bg-dark: #f0f4fa;
+  --bg-card: #ffffff;
+  --bg-tile: #1d4ed8;
+  --bg-tile-hover: #1e40af;
+  --bg-tile-used: #e2e8f0;
+  --bg-topbar: #ffffff;
+  --border-topbar: #cbd5e1;
+  --bg-category: #e0e7ff;
+  --border-primary: #93c5fd;
+  --border-card: #cbd5e1;
+  --border-modal: #93c5fd;
+  --border-tile-used: #cbd5e1;
+  --bg-secondary-btn: #e2e8f0;
+  --bg-badge: #e0e7ff;
+  --bg-timer: #e0e7ff;
+  --border-timer: #93c5fd;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-btn-close: #e2e8f0;
+  --modal-overlay: rgba(15, 23, 42, 0.55);
+  --gold: #d97706;
+  --gold-hover: #b45309;
+  --text-light: #0f172a;
+  --text-muted: #475569;
+  --danger: #dc2626;
+  --success: #16a34a;
 }
 
 * {
@@ -27,6 +69,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Topbar */
@@ -35,8 +78,8 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  background-color: #050d26;
-  border-bottom: 2px solid #1a327a;
+  background-color: var(--bg-topbar);
+  border-bottom: 2px solid var(--border-topbar);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -86,7 +129,7 @@ body {
 
 .team-card {
   background: var(--bg-card);
-  border: 1px solid #244094;
+  border: 1px solid var(--border-card);
   border-radius: var(--radius);
   padding: 8px 10px;
   text-align: center;
@@ -102,12 +145,16 @@ body {
 .turn-badge {
   display: inline-block;
   background: var(--gold);
-  color: #071133;
+  color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 12px;
   margin-bottom: 4px;
+}
+
+body:not(.light-theme) .turn-badge {
+  color: #071133;
 }
 
 .team-name {
@@ -134,7 +181,7 @@ body {
 }
 
 .score-adj {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-btn-close);
   border: none;
   color: var(--text-light);
   width: 26px;
@@ -158,8 +205,8 @@ body {
 }
 
 .category-header {
-  background: #0b1b4a;
-  border: 2px solid #2a4bb3;
+  background: var(--bg-category);
+  border: 2px solid var(--border-primary);
   border-radius: 8px;
   padding: 10px 6px;
   text-align: center;
@@ -174,7 +221,7 @@ body {
 
 .tile {
   background: var(--bg-tile);
-  border: 2px solid #2a4bb3;
+  border: 2px solid var(--border-primary);
   border-radius: 8px;
   color: var(--gold);
   font-size: 1.35rem;
@@ -187,13 +234,17 @@ body {
   transition: transform 0.1s ease, background-color 0.15s ease;
 }
 
+body.light-theme .tile {
+  color: #fde047;
+}
+
 .tile:active {
   transform: scale(0.96);
 }
 
 .tile.used {
   background: var(--bg-tile-used);
-  border-color: #132357;
+  border-color: var(--border-tile-used);
   color: transparent;
   cursor: default;
   pointer-events: none;
@@ -233,8 +284,12 @@ body {
   color: #071133;
 }
 
+body.light-theme .btn-gold {
+  color: #ffffff;
+}
+
 .btn-secondary {
-  background: #233c8c;
+  background: var(--bg-secondary-btn);
   color: var(--text-light);
 }
 
@@ -260,7 +315,7 @@ body {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(3, 8, 26, 0.85);
+  background: var(--modal-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,7 +329,7 @@ body {
 
 .modal-card {
   background: var(--bg-card);
-  border: 2px solid #2d4fb8;
+  border: 2px solid var(--border-modal);
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
@@ -294,9 +349,9 @@ body {
 }
 
 .btn-close {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-btn-close);
   border: none;
-  color: #fff;
+  color: var(--text-light);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -306,7 +361,7 @@ body {
 }
 
 .badge {
-  background: #1d3d9e;
+  background: var(--bg-badge);
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -318,10 +373,14 @@ body {
   color: #071133;
 }
 
+body.light-theme .badge-gold {
+  color: #ffffff;
+}
+
 .badge-timer {
-  background: #132c75;
+  background: var(--bg-timer);
   color: var(--text-light);
-  border: 1px solid #3558c7;
+  border: 1px solid var(--border-timer);
   font-variant-numeric: tabular-nums;
 }
 
@@ -341,6 +400,10 @@ body {
   animation: timer-blink 0.8s ease-in-out infinite;
 }
 
+body.light-theme .badge-timer.warning {
+  color: #ffffff;
+}
+
 .badge-timer.expired {
   background: var(--danger);
   color: #fff;
@@ -356,7 +419,7 @@ body {
 }
 
 .hint-box {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-subtle);
   border-left: 4px solid var(--gold);
   padding: 10px 12px;
   border-radius: 6px;
@@ -397,7 +460,7 @@ body {
 
 .award-section {
   margin-top: 14px;
-  border-top: 1px solid #2a4bb3;
+  border-top: 1px solid var(--border-primary);
   padding-top: 12px;
 }
 
@@ -421,6 +484,10 @@ body {
   color: #071133;
 }
 
+body.light-theme .award-buttons .btn {
+  color: #ffffff;
+}
+
 .field-label {
   display: block;
   font-size: 0.9rem;
@@ -433,9 +500,9 @@ body {
   width: 100%;
   padding: 10px;
   border-radius: 8px;
-  border: 1px solid #2a4bb3;
+  border: 1px solid var(--border-primary);
   background: var(--bg-dark);
-  color: #fff;
+  color: var(--text-light);
   font-size: 1rem;
   margin-bottom: 12px;
 }
@@ -448,7 +515,7 @@ body {
 
 .setting-divider {
   height: 1px;
-  background: #2a4bb3;
+  background: var(--border-primary);
   margin: 12px 0;
 }
 
@@ -474,8 +541,8 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid #2a4bb3;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-primary);
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 0.9rem;
@@ -505,7 +572,7 @@ body {
 }
 
 .rules-list li {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface-subtle);
   border-left: 3px solid var(--gold);
   padding: 10px 12px;
   border-radius: 6px;
