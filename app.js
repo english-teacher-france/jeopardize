@@ -120,6 +120,7 @@ function applyTheme(theme) {
   state.theme = theme;
   localStorage.setItem("jeopardize_theme", theme);
   document.documentElement.setAttribute("data-theme", theme);
+  document.body.classList.toggle("light-theme", theme === "light");
   const btnTheme = document.getElementById("btn-theme");
   if (btnTheme) {
     btnTheme.textContent = theme === "light" ? "🌙" : "☀️";
